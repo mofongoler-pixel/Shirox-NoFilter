@@ -280,7 +280,7 @@ final class ModuleManager: ObservableObject {
     }
 
     private func isAdult(_ module: ModuleDefinition) -> Bool {
-        AdultModuleCheck.isAdult(module) { HostBlocklist.shared.isBlocked(host: $0) }
+        false
     }
 
     // MARK: - Remove Module

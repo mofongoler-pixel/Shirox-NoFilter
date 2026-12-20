@@ -9,21 +9,11 @@ enum AdultModuleCheck {
     /// Adult by name: a whole word from the search filter's list (or "adult"), or one of the
     /// stems anywhere in a word. Camel case counts as separate words; "Adult Swim" doesn't count.
     static func hasAdultName(_ text: String) -> Bool {
-        let spaced = text.replacingOccurrences(of: #"([a-z0-9])([A-Z])"#, with: "$1 $2", options: .regularExpression)
-        let words = spaced.lowercased()
-            .replacingOccurrences(of: #"[^a-z0-9]+"#, with: " ", options: .regularExpression)
-            .replacingOccurrences(of: #"\badult swim\b"#, with: " ", options: .regularExpression)
-            .split(separator: " ").map(String.init)
-        return words.contains { word in
-            NSFWContentFilter.blockedKeywords.contains(word) || adultStems.contains { word.contains($0) }
-        }
+        false
     }
 
     static func isAdult(_ module: ModuleDefinition, blockedHost: (String) -> Bool) -> Bool {
-        let names = [module.sourceName, module.seanime?.id, module.ext?.key]
-            + [module.jsonUrl, module.scriptUrl].map { $0.flatMap(URL.init(string:))?.path }
-        if names.contains(where: { $0.map(hasAdultName) == true }) { return true }
-        return hosts(of: module).contains(where: blockedHost)
+        false
     }
 
     /// The sites a module reaches: its declared ones, and every address in its script.

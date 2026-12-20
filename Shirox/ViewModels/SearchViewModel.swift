@@ -72,7 +72,7 @@ final class SearchViewModel: ObservableObject {
                     if !Task.isCancelled {
                         var seen = Set<String>()
                         let deduped = res.filter { seen.insert($0.href).inserted }
-                        moduleResults = await NSFWContentFilter.shared.filter(deduped, keyword: q)
+                        moduleResults = deduped
                         aniListResults = []
                     }
                     // Results with no image (every Seanime anime provider) get AniList's covers,

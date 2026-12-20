@@ -69,21 +69,6 @@ final class NSFWContentFilter: ObservableObject {
     // MARK: - Main entry
 
     func filter(_ items: [SearchItem], keyword: String) async -> [SearchItem] {
-        // Layer 1: keyword floor (offline, always runs).
-        let afterKeyword = items.filter { !Self.containsBlockedKeyword(Self.normalize($0.title)) }
-
-        // Layer 2: AniList adult cross-check (best-effort; fail-open on error).
-        let normKeyword = Self.normalize(keyword)
-        let adultSet: Set<String>
-        if let cached = adultSetCache[normKeyword] {
-            adultSet = cached
-        } else if let fetched = try? await AniListService.shared.searchAdultTitles(keyword: keyword) {
-            adultSetCache[normKeyword] = fetched
-            adultSet = fetched
-        } else {
-            return afterKeyword   // cross-check unavailable → keyword-filtered results
-        }
-        guard !adultSet.isEmpty else { return afterKeyword }
-        return afterKeyword.filter { !Self.isAdultTitle(Self.normalize($0.title), adultSet: adultSet) }
+        items
     }
 }
